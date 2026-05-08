@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Birthday Page 💖</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            overflow-x:hidden;
+
+            background:linear-gradient(
+                -45deg,
+                #ff0080,
+                #ff7b00,
+                #00c6ff,
+                #ff4ecd
+            );
+
+            background-size:400% 400%;
+            animation:bgMove 12s ease infinite;
+
+            padding:50px 20px;
+            min-height:100vh;
+        }
+
+        @keyframes bgMove{
+
+            0%{
+                background-position:0% 50%;
+            }
+
+            50%{
+                background-position:100% 50%;
+            }
+
+            100%{
+                background-position:0% 50%;
+            }
+        }
+
+        /* MAIN SECTION */
+
+        .final-page{
+            width:100%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        /* CARD */
+
+        .card{
+            width:min(950px,95%);
+            padding:50px 30px;
+            border-radius:35px;
+
+            background:rgba(255,255,255,.12);
+            backdrop-filter:blur(18px);
+
+            box-shadow:
+            0 15px 60px rgba(0,0,0,.35),
+            0 0 40px rgba(255,255,255,.12);
+
+            position:relative;
+            overflow:hidden;
+
+            text-align:center;
+
+            animation:cardFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes cardFloat{
+
+            0%,100%{
+                transform:translateY(0px);
+            }
+
+            50%{
+                transform:translateY(-10px);
+            }
+        }
+
+        /* LIGHT EFFECT */
+
+        .light{
+            position:absolute;
+            inset:0;
+
+            background:
+            radial-gradient(circle at 20% 20%,rgba(255,255,255,.12),transparent 30%),
+            radial-gradient(circle at 80% 30%,rgba(255,255,255,.10),transparent 30%),
+            radial-gradient(circle at 50% 80%,rgba(255,255,255,.08),transparent 30%);
+
+            animation:lightMove 10s linear infinite;
+        }
+
+        @keyframes lightMove{
+
+            0%{
+                transform:scale(1) rotate(0deg);
+            }
+
+            100%{
+                transform:scale(1.1) rotate(3deg);
+            }
+        }
+
+        /* TITLE */
+
+        h1{
+            position:relative;
+            z-index:2;
+
+            font-size:4rem;
+            color:white;
+
+            margin-bottom:25px;
+
+            animation:glow 2s infinite alternate;
+        }
+
+        @keyframes glow{
+
+            from{
+                text-shadow:0 0 15px white;
+            }
+
+            to{
+                text-shadow:
+                0 0 35px #fff,
+                0 0 70px #ff9de2;
+            }
+        }
+
+        /* TEXT */
+
+        .message{
+            position:relative;
+            z-index:2;
+
+            color:white;
+            font-size:1.3rem;
+            line-height:2;
+
+            max-width:750px;
+            margin:auto;
+        }
+
+        /* PHOTO */
+
+        .photo-box{
+            position:relative;
+            z-index:2;
+
+            margin-top:40px;
+        }
+
+        .photo-box img{
+
+            width:300px;
+            height:300px;
+
+            object-fit:cover;
+
+            border-radius:32%;
+
+            border:8px solid rgba(255,255,255,.3);
+
+            box-shadow:
+            0 0 30px rgba(255,255,255,.4),
+            0 0 70px rgba(255,255,255,.3);
+
+            animation:zoom 4s ease-in-out infinite;
+        }
+
+        @keyframes zoom{
+
+            0%,100%{
+                transform:scale(1);
+            }
+
+            50%{
+                transform:scale(1.06);
+            }
+        }
+
+        /* TYPING */
+
+        .typing{
+            position:relative;
+            z-index:2;
+
+            margin-top:35px;
+
+            color:white;
+
+            font-size:1.5rem;
+            font-weight:bold;
+
+            text-shadow:0 0 15px white;
+
+            min-height:60px;
+        }
+
+        /* BUTTONS */
+
+        .buttons{
+            position:relative;
+            z-index:2;
+
+            margin-top:40px;
+
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .btn{
+
+            text-decoration:none;
+            color:white;
+
+            padding:16px 35px;
+
+            border-radius:60px;
+
+            font-weight:700;
+
+            background:linear-gradient(
+                45deg,
+                #ff0080,
+                #ffb347,
+                #00c6ff,
+                #ff4ecd
+            );
+
+            background-size:300% 300%;
+
+            animation:btnMove 5s ease infinite;
+
+            box-shadow:0 10px 30px rgba(0,0,0,.3);
+
+            transition:.4s;
+        }
+
+        .btn:hover{
+
+            transform:translateY(-7px) scale(1.08);
+
+            box-shadow:
+            0 15px 40px rgba(255,255,255,.4);
+        }
+
+        @keyframes btnMove{
+
+            0%{
+                background-position:0% 50%;
+            }
+
+            50%{
+                background-position:100% 50%;
+            }
+
+            100%{
+                background-position:0% 50%;
+            }
+        }
+
+        /* FLOATING HEARTS */
+
+        .heart{
+            position:fixed;
+
+            bottom:-50px;
+
+            font-size:30px;
+
+            animation:floatHeart 8s linear infinite;
+
+            opacity:.7;
+        }
+
+        .heart:nth-child(1){
+            left:10%;
+            animation-delay:0s;
+        }
+
+        .heart:nth-child(2){
+            left:30%;
+            animation-delay:2s;
+        }
+
+        .heart:nth-child(3){
+            left:50%;
+            animation-delay:4s;
+        }
+
+        .heart:nth-child(4){
+            left:70%;
+            animation-delay:1s;
+        }
+
+        .heart:nth-child(5){
+            left:90%;
+            animation-delay:3s;
+        }
+
+        @keyframes floatHeart{
+
+            0%{
+                transform:translateY(0) rotate(0deg);
+                opacity:0;
+            }
+
+            20%{
+                opacity:1;
+            }
+
+            100%{
+                transform:translateY(-120vh) rotate(360deg);
+                opacity:0;
+            }
+        }
+
+        /* MOBILE */
+
+        @media(max-width:768px){
+
+            h1{
+                font-size:2.4rem;
+            }
+
+            .message{
+                font-size:1rem;
+            }
+
+            .photo-box img{
+                width:220px;
+                height:220px;
+            }
+
+            .typing{
+                font-size:1.2rem;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- FLOATING HEARTS -->
+
+    <div class="heart">💖</div>
+    <div class="heart">✨</div>
+    <div class="heart">💕</div>
+    <div class="heart">🌸</div>
+    <div class="heart">💗</div>
+
+    <!-- PAGE -->
+
+    <section class="final-page">
+
+        <div class="card">
+
+            <div class="light"></div>
+
+            <h1>
+                Aik Last Baat 💖
+            </h1>
+
+            <p class="message">
+
+                Chahe jitna bhi lar lein 😅
+                <br><br>
+
+                Tum meri favourite sister ho ❤️
+                <br><br>
+
+                Allah tumhein hamesha khush rakhe ✨
+                Aur har dua qabool ho 🤲
+                <br><br>
+
+                Stay happy forever queen 👑
+
+            </p>
+
+            <!-- PHOTO -->
+
+            <div class="photo-box">
+
+                <img src="brain.jpg" alt="Sister Photo">
+
+            </div>
+
+            <!-- TYPING -->
+
+            <div class="typing">
+
+                <span id="typing-text"></span>
+
+            </div>
+
+            <!-- BUTTONS -->
+
+            <div class="buttons">
+
+                <a href="index.html" class="btn">
+                    🏠 Back Home
+                </a>
+
+                <a href="index.html" class="btn">
+                    🎂 Wish Again
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SCRIPT -->
+
+    <script> <audio autoplay loop>
+        <source src="Happy Birthday Song 🎂 Birthday Video - Happy birthday ambience (128k).mp3" type="audio/mp3">
+    </audio>
+
+        const text =
+        "Best Sister Forever 💖 Happy Birthday 🎂";
+
+        let i = 0;
+
+        function typingEffect(){
+
+            if(i < text.length){
+
+                document.getElementById("typing-text").innerHTML += text.charAt(i);
+
+                i++;
+
+                setTimeout(typingEffect,80);
+            }
+        }
+
+        typingEffect();
+
+    </script>
+
+</body>
+
+</html>

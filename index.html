@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sister VIP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #ff0080, #ffb347, #00c6ff, #ff4ecd);
+            background-size: 400% 400%;
+            animation: bg 12s ease infinite;
+            color: white;
+        }
+
+        @keyframes bg {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            position: relative;
+            transition: .3s;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0%;
+            height: 2px;
+            background: white;
+            transition: .4s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            transform: translateY(-3px);
+        }
+
+        /* PAGE */
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px 50px;
+        }
+
+        /* CARD */
+
+        .card {
+            width: min(1050px, 95%);
+            padding: 40px;
+            border-radius: 35px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 15px 60px rgba(0, 0, 0, 0.35);
+            text-align: center;
+            animation: cardFloat 4s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+        }
+
+        @keyframes cardFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            animation: glow 2s infinite alternate;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px white;
+            }
+
+            to {
+                text-shadow: 0 0 30px #fff,
+                    0 0 60px #ff8de1;
+            }
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* GALLERY */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 25px;
+            transition: .5s;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .3);
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, .4);
+        }
+
+        .meme {
+            margin-top: 12px;
+            font-weight: bold;
+            color: white;
+        }
+
+        /* BUTTON */
+
+        button {
+            margin-top: 30px;
+            padding: 16px 35px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #ff0080, #ffb347);
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .4s;
+            box-shadow: 0 8px 30px rgba(255, 0, 128, .4);
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 40px rgba(255, 255, 255, .5);
+        }
+
+        /* SECRET WISH */
+
+        #wish {
+            display: none;
+            margin-top: 25px;
+            font-size: 1.4rem;
+            line-height: 2;
+            font-weight: bold;
+            animation: pop 1s ease;
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* FLOATING EMOJIS */
+
+        .emoji {
+            position: fixed;
+            bottom: -100px;
+            font-size: 40px;
+            animation: floatUp 12s linear infinite;
+            opacity: 0.8;
+            z-index: -1;
+        }
+
+        .emoji:nth-child(1) {
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .emoji:nth-child(2) {
+            left: 25%;
+            animation-delay: 2s;
+        }
+
+        .emoji:nth-child(3) {
+            left: 45%;
+            animation-delay: 4s;
+        }
+
+        .emoji:nth-child(4) {
+            left: 70%;
+            animation-delay: 1s;
+        }
+
+        .emoji:nth-child(5) {
+            left: 90%;
+            animation-delay: 3s;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-130vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* FIREWORK */
+
+        .firework {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: white;
+            animation: blast 1s ease-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes blast {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(15);
+                opacity: 0;
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:768px) {
+            h1 {
+                font-size: 2.4rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            nav {
+                gap: 15px;
+                font-size: 14px;
+            }
+        }/* ========================= */
+/* PAGE BUTTONS CSS */
+/* ========================= */
+
+.page-buttons{
+    margin-top:35px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.next-btn{
+    text-decoration:none;
+    color:white;
+    font-weight:700;
+    font-size:1rem;
+
+    padding:16px 35px;
+    border-radius:60px;
+
+    background:linear-gradient(
+        45deg,
+        #ff0080,
+        #ffb347,
+        #00c6ff,
+        #ff4ecd
+    );
+
+    background-size:300% 300%;
+
+    animation:btnMove 5s ease infinite;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+
+    transition:.4s;
+}
+
+.next-btn:hover{
+    transform:translateY(-7px) scale(1.08);
+
+    box-shadow:
+    0 15px 40px rgba(255,255,255,.4);
+}
+
+@keyframes btnMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Emojis -->
+
+    <div class="emoji">🎈</div>
+    <div class="emoji">🎂</div>
+    <div class="emoji">🎉</div>
+    <div class="emoji">💖</div>
+    <div class="emoji">✨</div>
+
+    <!-- Fireworks -->
+
+    <div class="firework" style="top:20%; left:15%;"></div>
+    <div class="firework" style="top:35%; left:75%; animation-delay:1s;"></div>
+    <div class="firework" style="top:60%; left:45%; animation-delay:2s;"></div>
+
+    <!-- NAVBAR -->
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#memes">Memes</a>
+        <a href="#photos">Photos</a>
+        <a href="#wishpage">Wish</a>
+    </nav>
+
+    <!-- HOME -->
+
+    <section class="page" id="home">
+        <div class="card">
+            <h1>Happy Birthday to you  Sister 🎉</h1>
+          
+            <p>
+                Aj us insaan ka birthday hai jo ghar mein sab se zyada drama karti hai 😂
+                aur phir kehti hai:
+                <b>"Maine kya kiya?"</b>
+            </p>
+
+            <div class="gallery">
+                <img src="birthday.jpg">
+                <img src="balon.jpg">
+                <img src="nacho.jpg">
+                <img src="211c14541243d84d162543f4eb3dbdf7.jpg">
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMES -->
+
+    <section class="page" id="memes">
+        <div class="card">
+            <h2>kuch tareef ap k name 🤗</h2>
+
+            <div class="gallery">
+
+                <div>
+                    <img src="bakwas.jpg">
+                    <div class="meme">Bas chhota sa cake chahiye tha...</div>
+                </div>
+
+                <div>
+                    <img src="bezati.jpg">
+                    <div class="meme">Aur poora function ban gaya 😂</div>
+                </div>
+
+                <div>
+                    <img src="gir.jpg">
+                    <div class="meme">Birthday pe emotional damage free 😭</div>
+                </div>
+
+                <div>
+                    <img src="advice.jpg">
+                    <div class="meme">bt karwi ha per sach ha 🤐 😎</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PHOTOS -->
+
+    <section class="page" id="photos">
+        <div class="card">
+
+            <h2>Your Beautiful Photos 📸</h2>
+
+            <p>
+                Yeh section specially queen ke liye 👑
+            </p>
+
+            <div class="gallery">
+                <img src="4.jpeg">
+                <img src="5.jpeg">
+                <img src="6.jpeg">
+              <img src="7.jpeg"><img src="8.jpeg">
+    
+</section>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WISH -->
+
+    <section class="page" id="wishpage">
+        <div class="card">
+
+            <h2>Secret Birthday Wish ❤️</h2>
+
+            <p>
+                Larna apni jagah...
+                lekin ghar tumhare bina boring ho jata hai 💖
+            </p>
+
+            <button onclick="showWish()">
+                Open  Wish 🎁
+            </button>
+
+            <div id="wish">
+                🎉 Happy Birthday Sister 🎉
+                <br><br>
+                Allah tumhein hamesha khush rakhe ❤️
+                Har dua qabool ho ✨
+                Aur zindagi hamesha smiles se bhari rahe 😊
+                <br><br>
+                Aur haan...
+                cake ka ek slice mere liye bachana 😭🎂
+            </div>
+<!-- ========================= -->
+<!-- HOME SECTION KE NEECHY -->
+<!-- YE BUTTONS ADD KARO -->
+<!-- ========================= -->
+
+<div class="page-buttons">
+
+    <a href="last.html" class="next-btn">
+        last gift🍫
+    </a>
+
+    <a href="last.html" class="next-btn">
+        📸 Photos
+    </a>
+
+</div>
+        </div>
+    </section>
+
+    <!-- MUSIC -->
+
+    <audio autoplay loop>
+        <source src="Happy Birthday Song 🎂 Birthday Video - Happy birthday ambience (128k).mp3" type="audio/mp3">
+    </audio>
+
+    <!-- SCRIPT -->
+
+    <script>
+
+        function showWish() {
+
+            let wish = document.getElementById("wish");
+
+            wish.style.display = "block";
+
+            // CONFETTI EFFECT
+
+            for (let i = 0; i < 80; i++) {
+
+                let confetti = document.createElement("div");
+
+                confetti.innerHTML = "✨";
+
+                confetti.style.position = "fixed";
+                confetti.style.left = Math.random() * 100 + "vw";
+                confetti.style.top = "-20px";
+                confetti.style.fontSize = Math.random() * 25 + 15 + "px";
+
+                confetti.style.animation = `
+                fall ${Math.random() * 3 + 2}s linear forwards`;
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // FALL STYLE
+
+        const style = document.createElement('style');
+
+        style.innerHTML = `
+        @keyframes fall{
+            to{
+                transform:translateY(110vh) rotate(720deg);
+                opacity:0;
+            }
+        }`;
+
+        document.head.appendChild(style);
+
+    </script>
+
+</body>
+
+</html>
